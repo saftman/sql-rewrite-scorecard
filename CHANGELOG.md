@@ -6,6 +6,7 @@ All notable changes to `sql-rewrite-scorecard` are documented in this file.
 
 ### Fixed
 - Rule 1 checks `NOT (x IN (...) AND x IS NOT NULL)`, which Django writes for `exclude(x__in=...)` on a nullable column. It blocks when the subquery column can be `NULL`, and allows when that column is `NOT NULL`, even if `x` can be `NULL`. Any other condition after `AND` is still left unchecked. The findings name the Lean theorems `rule01_sound_guarded` and `rule01_unsound_guarded_nullable` (#54).
+- Rule 1 and Rule 2 accept a column that the top-level `WHERE` filters with `col IS NOT NULL` (alone or joined with `AND`): `x NOT IN (SELECT y FROM r WHERE y IS NOT NULL)` and `COUNT(y) ... WHERE y IS NOT NULL` are allowed. A top-level `OR` still blocks (#36).
 
 ## [1.4.1] - 2026-12-25
 
